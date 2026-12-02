@@ -50,8 +50,8 @@ cfg = {
     "related": related,
     "eyecatch_prompt": (W + " and a kind Japanese man in his 30s sitting at a bright cafe terrace table, both looking at each other "
                         "and laughing naturally with relaxed joyful expressions, coffee cups between them, soft bokeh city background, wide shot"),
-    "eyecatch_main_html": '心配しながら、<br><span class="accent">楽しめますか？</span>',
-    "eyecatch_subtitle": "――婚活で、フォーカスを向ける先",
+    "eyecatch_main_html": '運のいい人だけが<br><span class="accent">気づいた一文</span>',
+    "eyecatch_subtitle": "――「失敗したくない」婚活で、見えなくなるもの",
     "eyecatch_main_size": 62,
     "body_images": [
         (line("それは、フォーカスする先を間違えている"),

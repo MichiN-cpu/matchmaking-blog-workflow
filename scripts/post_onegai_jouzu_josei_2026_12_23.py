@@ -51,7 +51,7 @@ cfg = {
     "eyecatch_prompt": (W + " and a kind Japanese man in his 30s sitting across from each other at a bright cafe table, "
                         "she is smiling sweetly and tilting her head slightly as if gently asking for something, he is listening with a warm smile, "
                         "coffee cups on the table, soft bokeh background, wide shot"),
-    "eyecatch_main_html": '「あなたのせいで」の、<br><span class="accent">ひとつ手前</span>の言葉',
+    "eyecatch_main_html": '「あなたのせいで」と<br><span class="accent">言いたいけれど…</span>',
     "eyecatch_subtitle": "――察してもらうより、かわいくお願いする力",
     "eyecatch_main_size": 58,
     "body_images": [
