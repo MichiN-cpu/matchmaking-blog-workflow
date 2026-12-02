@@ -5,3 +5,5 @@ __pycache__/
 # 画像はWix Mediaに保存済みのためGitHubには含めない（容量削減）
 drafts/images/*.png
 drafts/images/*.jpg
+video/**/*_work/
+video/**/*.mp4
