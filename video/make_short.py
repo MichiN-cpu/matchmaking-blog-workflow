@@ -14,9 +14,11 @@ import imageio_ffmpeg
 
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 W, H = 1080, 1920
-FONT_B = "/System/Library/Fonts/ヒラギノ角ゴシック W7.ttc"
-FONT_R = "/System/Library/Fonts/ヒラギノ角ゴシック W4.ttc"
-GREEN, IVORY, GOLD = (31, 77, 58), (250, 246, 236), (196, 160, 82)
+# 2026-12-02 v2：みっちゃん「地味・相談所らしくない」→ ロゴのコーラルピンク＋丸ゴシックに変更
+FONT_B = "/System/Library/Fonts/ヒラギノ丸ゴ ProN W4.ttc"
+FONT_R = "/System/Library/Fonts/ヒラギノ丸ゴ ProN W4.ttc"
+CORAL, PINK_BG, ROSE, WHITE = (238, 108, 96), (255, 240, 236), (196, 74, 82), (255, 255, 255)
+SERIES = "あすなる愛媛の結婚相談所｜婚活ひとこと"
 
 def font(path, size): return ImageFont.truetype(path, size)
 
@@ -45,32 +47,32 @@ def base_from_image(path):
          im.resize((int(im.width * H / im.height), H))
     l = (bg.width - W) // 2
     bg = bg.crop((l, 0, l + W, H)).filter(ImageFilter.GaussianBlur(28))
-    bg = Image.blend(bg, Image.new("RGB", (W, H), (0, 0, 0)), 0.35)
+    bg = Image.blend(bg, Image.new("RGB", (W, H), PINK_BG), 0.55)
     fg = im.resize((W, int(im.height * W / im.width)))
-    bg.paste(fg, (0, 560))
+    bg.paste(fg, (0, 600))
     return bg
 
 def card(big, small):
-    im = Image.new("RGB", (W, H), IVORY); d = ImageDraw.Draw(im)
-    d.rectangle((60, 520, W - 60, 1260), outline=GOLD, width=4)
-    fb = font(FONT_B, 110)
+    im = Image.new("RGB", (W, H), PINK_BG); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((70, 520, W - 70, 1260), radius=60, fill=WHITE, outline=CORAL, width=6)
+    fb = font(FONT_B, 116)
     lines = big.split("\n")
-    y = 780 - (len(lines) - 1) * 70
+    y = 800 - (len(lines) - 1) * 72
     for ln in lines:
-        d.text((W // 2, y), ln, font=fb, fill=GREEN, anchor="mm"); y += 140
+        d.text((W // 2, y), ln, font=fb, fill=ROSE, anchor="mm", stroke_width=3, stroke_fill=ROSE); y += 150
     if small:
-        d.text((W // 2, 1150), small, font=font(FONT_R, 48), fill=(90, 90, 90), anchor="mm")
+        d.text((W // 2, 1160), small, font=font(FONT_R, 50), fill=CORAL, anchor="mm", stroke_width=1, stroke_fill=CORAL)
     return im
 
 def end_card(photo):
-    im = Image.new("RGB", (W, H), GREEN); d = ImageDraw.Draw(im)
-    p = Image.open(photo).convert("RGB"); s = 560 / p.width
-    p = p.resize((560, int(p.height * s)))
-    p = p.crop((0, 0, 560, min(p.height, 620)))
-    im.paste(p, ((W - 560) // 2, 430))
-    d.text((W // 2, 1150), "あすなる愛媛の結婚相談所", font=font(FONT_B, 62), fill=IVORY, anchor="mm")
-    d.text((W // 2, 1240), "松山市駅から徒歩3分", font=font(FONT_R, 46), fill=IVORY, anchor="mm")
-    d.text((W // 2, 1330), "asunaru.jp", font=font(FONT_B, 54), fill=GOLD, anchor="mm")
+    im = Image.new("RGB", (W, H), PINK_BG); d = ImageDraw.Draw(im)
+    p = Image.open(photo).convert("RGB").resize((520, 520))
+    mask = Image.new("L", (520, 520), 0); ImageDraw.Draw(mask).ellipse((0, 0, 520, 520), fill=255)
+    d.ellipse((W // 2 - 272, 438, W // 2 + 272, 982), fill=CORAL)
+    im.paste(p, ((W - 520) // 2, 450), mask)
+    d.text((W // 2, 1110), "チャンネル登録してね ♡", font=font(FONT_B, 80), fill=ROSE, anchor="mm", stroke_width=3, stroke_fill=ROSE)
+    d.text((W // 2, 1215), "あすなる愛媛の結婚相談所", font=font(FONT_B, 52), fill=CORAL, anchor="mm", stroke_width=1, stroke_fill=CORAL)
+    d.text((W // 2, 1290), "松山市駅から徒歩3分", font=font(FONT_R, 42), fill=CORAL, anchor="mm")
     return im
 
 def frame(seg, title, idx, total):
@@ -80,10 +82,12 @@ def frame(seg, title, idx, total):
     else: im = end_card(v["end"])
     d = ImageDraw.Draw(im)
     # 上部タイトル帯
-    d.rectangle((0, 0, W, 330), fill=GREEN)
-    ft = font(FONT_B, 64)
+    d.rectangle((0, 0, W, 380), fill=CORAL)
+    d.rounded_rectangle((150, 50, W - 150, 120), radius=35, fill=WHITE)
+    d.text((W // 2, 86), SERIES, font=font(FONT_B, 38), fill=CORAL, anchor="mm", stroke_width=1, stroke_fill=CORAL)
+    ft = font(FONT_B, 70)
     for i, ln in enumerate(title.split("\n")):
-        d.text((W // 2, 120 + i * 95), ln, font=ft, fill=IVORY, anchor="mm")
+        d.text((W // 2, 200 + i * 95), ln, font=ft, fill=WHITE, anchor="mm", stroke_width=2, stroke_fill=WHITE)
     # 字幕
     fs = font(FONT_B, 58)
     lines = []
@@ -91,9 +95,9 @@ def frame(seg, title, idx, total):
         lines += wrap(part, fs, W - 140, d)
     y = 1500 if "end" not in v else 1560
     for ln in lines:
-        outlined(d, (W // 2, y), ln, fs, (255, 255, 255)); y += 84
+        outlined(d, (W // 2, y), ln, fs, WHITE, stroke=ROSE, sw=8); y += 84
     # 進捗バー
-    d.rectangle((0, H - 14, int(W * (idx + 1) / total), H), fill=GOLD)
+    d.rectangle((0, H - 16, int(W * (idx + 1) / total), H), fill=CORAL)
     return im
 
 def run(spec_path, out_path):
