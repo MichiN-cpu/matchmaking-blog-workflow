@@ -70,7 +70,7 @@ def generate_image(prompt, local_path):
         print("  既存画像を再利用:", os.path.basename(local_path))
         return local_path
     print("[gpt-image-1] generating:", os.path.basename(local_path))
-    resp = c.client.images.generate(model="gpt-image-1.5", prompt=prompt, size="1536x1024", quality="high", n=1)
+    resp = c.client.images.generate(model="gpt-image-2", prompt=prompt, size="1536x1024", quality="high", n=1)
     with open(local_path, "wb") as f:
         f.write(base64.b64decode(resp.data[0].b64_json))
     return local_path
