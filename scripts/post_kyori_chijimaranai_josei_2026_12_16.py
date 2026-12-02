@@ -25,7 +25,7 @@ MD = os.path.join(HERE, "..", "drafts", "draft_2026-12-16_kyori-chijimaranai-jos
 TITLE = open(MD, encoding="utf-8").readline()[2:].strip()
 UTM = "2026-12-16-kyori-chijimaranai-josei"
 CTA = f"https://www.asunaru.jp/soudan?utm_source=blog&utm_medium=cta&utm_campaign={UTM}"
-CAT = "3f5f378d-a4f4-47e0-90a7-ab4daa27504e"  # 仮交際（仮決定）
+CAT = "641187e4-a409-4c2f-9639-ecc548f26f15"  # 無料相談の前に読む（12/2 入会前の女性向けに変更）
 
 def load_draft(path):
     text = open(path, encoding="utf-8").read()
@@ -47,13 +47,13 @@ related = ['dc83004f-cf6d-47c6-b804-b8b580d79894', '6f938ec5-c7e0-4c33-b3a9-cb6d
 
 cfg = {
     "draft_path": MD, "slug": "2026-12-16_kyori_chijimaranai_josei", "cta_url": CTA,
-    "excerpt": ('条件も悪くなく、嫌なところもないのに、仮交際で距離が縮まらない。その理由は「どう思われているか」に向いた矢印かもしれません。心理学の知見と、不安の種を取り除く考え方を、愛媛・松山で婚活を応援する公認心理師・仲人の中嶋美知がお伝えします。年末のスタートダッシュキャンペーンのご案内もあります。'),
-    "focus_keyword": "仮交際 距離が縮まらない",
+    "excerpt": ('いいなと思う人と出会っても、なぜか距離が縮まらないまま終わってしまう。その理由は「どう思われているか」に向いた矢印かもしれません。恐れの種をゆるめてから婚活を始める考え方を、愛媛・松山の公認心理師・仲人の中嶋美知がお伝えします。年末のスタートダッシュキャンペーンのご案内もあります。'),
+    "focus_keyword": "恋愛 距離が縮まらない 女性",
     "category_ids": [CAT],
-    "tag_ids": nr.tag_ids(['婚活', '仮交際', '女性心理', '心構え', '心理学', '愛着', '拒絶不安', 'TFT', 'NLP', '愛媛 婚活']),
+    "tag_ids": nr.tag_ids(['婚活', '自己肯定感', '女性心理', '心構え', '心理学', '愛着', '拒絶不安', 'TFT', 'NLP', '愛媛 婚活']),
     "related": related,
     "eyecatch_prompt": ('a beautiful Japanese woman in her 30s, East Asian appearance, black hair sitting at a bright cafe window seat on a date, looking toward a man partly out of frame with a soft thoughtful look that turns into a gentle smile, wide shot'),
-    "eyecatch_main_html": '嫌なところはないのに、<br><span class="accent">距離が縮まらない</span>',
+    "eyecatch_main_html": 'いい人なのに、<br><span class="accent">距離が縮まらない</span>',
     "eyecatch_subtitle": '――「どう思われているか」の矢印を、変えてみませんか',
     "eyecatch_main_size": 54,
     "body_images": [
@@ -71,6 +71,6 @@ if __name__ == "__main__":
         base.verify(sys.argv[2], CTA); sys.exit()
     did = base.run(cfg)
     r = requests.patch(f"{c.WIX_BASE}/blog/v3/draft-posts/{did}", headers=c.wix_headers(),
-                       json={"draftPost": {"seoSlug": "karikousai-kyori-josei"}, "fieldMask": "seoSlug"}, timeout=30)
+                       json={"draftPost": {"seoSlug": "kyori-chijimaranai-josei"}, "fieldMask": "seoSlug"}, timeout=30)
     print("seoSlug:", r.status_code)
     print("DRAFT_ID", did)
