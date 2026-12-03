@@ -323,3 +323,4 @@
 
 - 2026-12-20（日）男女共通：心配しながら、楽しむことはできるでしょうか？｜「〜されない」ではなく「自分が〜する」へ（VOICE_MEMOS 11/29夜）Wix下書き f49e0429-3fdf-4aae-8d87-1409251158e2、カテゴリ（仮）無料相談の前に読む、slug focus-jibun-ga-suru、スクリプト scripts/post_focus_jibun_ga_suru_2026_12_20.py
 - 2026-12-23（水）女性向け：「あなたのせいで」の、ひとつ手前の言葉｜察してもらうより、かわいくお願いする力（VOICE_MEMOS 11/30夜・後半のみ）Wix下書き fed0c030-2f87-4ad2-8a51-91ec3ab12b9d、カテゴリ（仮）仮交際、slug onegai-jouzu-josei、スクリプト scripts/post_onegai_jouzu_josei_2026_12_23.py
+- 2026-12-15（火）特別編：お見合いの日には、自信のある私で。2027年 婚活スタートダッシュキャンペーン（Wix下書き cee7a947）
