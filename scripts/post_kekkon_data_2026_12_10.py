@@ -41,7 +41,7 @@ CFGS = {
     "eyecatch_subtitle": "――独身男女が結婚相手に「いちばん重視する」と答えた条件",
     "eyecatch_main_size": 58,
     "body_images": [
-        ("つまり、あなたの婚活では、「この人といると、穏やかでいられる」は、ただの気分ではなく、からだが安心している合図なのかもしれません。",
+        ("だとすれば、「この人といると、穏やかでいられる」は、ただの気分ではなく、からだが安心している合図なのかもしれません。",
          W30 + " and " + M30 + " relaxed at a bright cafe, she is smiling with a deep easy breath, he is listening kindly, seen from the side"),
         ("ひとつめは、予定どおりにいかなかったとき。",
          W30 + " and " + M30 + " sharing one umbrella on a city street on a rainy day, laughing together at the unexpected change of plans, bright clean daylight"),
