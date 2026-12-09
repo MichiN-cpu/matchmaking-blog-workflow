@@ -1,5 +1,5 @@
 """
-【特別編】2027年 婚活スタートダッシュキャンペーン告知（2026-12-15(火) 9:00 想定・受付は12/16〜）。Wixには下書き保存のみ（publish:false）。
+【特別編】2027年 婚活スタートダッシュキャンペーン告知（2026-12-15(火) 9:00 想定・受付は12/19〜）。Wixには下書き保存のみ（publish:false）。
 ベース: post_kyori_chijimaranai_josei_2026_12_16.py
 使い方: python3 post_campaign_startdash_2026_12_15.py     検証のみ: --verify <DRAFT_ID>
 """
@@ -49,14 +49,14 @@ related = ["771006c5-5963-457e-b7c9-cdf514e0a0ac",   # 57歳仲人、婚活始�
 
 cfg = {
     "draft_path": MD, "slug": "2026-12-15_campaign_startdash", "cta_url": CTA,
-    "excerpt": ('57歳で婚活を始め、この秋に再婚した仲人・中嶋美知から、年末のキャンペーンのお知らせです。公認心理師のカウンセリング3回、自分で心を整えるセルフケア、はじめてのデートまで回数無制限のご相談。12/16〜1/15に無料相談をお申し込みの方、先着3名さまです。'),
+    "excerpt": ('57歳で婚活を始め、この秋に再婚した仲人・中嶋美知から、年末のキャンペーンのお知らせです。公認心理師のカウンセリング3回、自分で心を整えるセルフケア、はじめてのデートまで回数無制限のご相談。12/19〜1/17に無料相談をお申し込みの方が対象です。'),
     "focus_keyword": "結婚相談所 キャンペーン 愛媛",
     "category_ids": [CAT],
     "tag_ids": nr.tag_ids(['婚活', '愛媛 婚活', '公認心理師', 'TFT', 'NLP', '心構え', '自己肯定感', 'お見合い', '再婚', 'キャンペーン']),
     "related": related,
     "eyecatch_prompt": (W + ' in an elegant soft white dress, walking with relaxed confidence through a bright modern hotel lobby on her way to an omiai meeting, gentle bright smile, morning daylight through large windows, wide shot'),
     "eyecatch_main_html": 'お見合いの日には、<br><span class="accent">自信のある私で。</span>',
-    "eyecatch_subtitle": '――2027年 婚活スタートダッシュキャンペーン｜先着3名さま',
+    "eyecatch_subtitle": '――2027年 婚活スタートダッシュキャンペーン',
     "eyecatch_main_size": 56,
     "body_images": [
         (line('そう思って、今年の年末は、私だからこそお渡しできる特典をご用意しました。'),
