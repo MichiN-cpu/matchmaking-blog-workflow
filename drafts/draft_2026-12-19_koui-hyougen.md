@@ -125,4 +125,9 @@
 
 照れくさいことほど、練習の場があると心強いですよ😊
 
-（▼末尾CTA：無料相談リンク2行・中央寄せ／直前にみっちゃん実写写真）
+※研究：Algoe, S. B.（2012）「Find, remind, and bind: The functions of gratitude in everyday relationships」／Gottman, J. M.『What Predicts Divorce?』（1994）ほか。いずれも関係の傾向を示す研究で、一人ひとりに必ず当てはまるものではありません。
+
+（ここに本人の実写カウンセリング写真）
+
+⬇️あなたに合った婚活を。無料相談はこちらから！⬇️
+https://www.asunaru.jp/soudan
