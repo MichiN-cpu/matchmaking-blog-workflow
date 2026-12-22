@@ -37,9 +37,9 @@ def text_card(head, lines, path, size=50, note=None):
     if note: d.text((W/2, H-300), note, font=f(MIN, 32), fill=C['sub'], anchor='mm')
     footer(d); img.save(path)
 
-def photo_card(im, caption, path, band=230):
+def photo_card(im, caption, path, band=230, cx=0.5):
     img = Image.new('RGB', (W, H), C['bg'])
-    img.paste(cover_crop(im, W, H-band, cy=0.45), (0, 0))
+    img.paste(cover_crop(im, W, H-band, cx=cx, cy=0.45), (0, 0))
     d = ImageDraw.Draw(img)
     d.line([(0, H-band), (W, H-band)], fill=C['acc'], width=3)
     d.text((W/2, H-band/2), caption, font=f(MID, 46), fill=C['ink'], anchor='mm')
