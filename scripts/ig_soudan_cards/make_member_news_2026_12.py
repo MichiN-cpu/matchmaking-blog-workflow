@@ -26,7 +26,7 @@ if __name__ == '__main__':
     O2 = os.path.expanduser('~/Desktop/インスタ画像_40代女性_撮影終了'); os.makedirs(O2, exist_ok=True)
     p1 = ImageOps.exif_transpose(Image.open(U+'f3de60f1-image.jpg')).convert('RGB')
     p2 = ImageOps.exif_transpose(Image.open(U+'818470a1-image.jpg')).convert('RGB')
-    p2 = blur_faces(p2, [(1520, 1010, 1690, 1190)])  # 白シャツの方（スタッフさん）の顔
+    # 白シャツの方は木蓮さんのスタッフさん：顔出しOK（12/22みっちゃん確認）
     photo_card(p1, 'プロフィール写真、撮影終了！', f'{O2}/1_撮影終了.png')
     text_card('こんな方です', ['とってもキュートで、', '気づかいの言葉が', 'あふれてくる方。', '', '会ったときも、撮影中も、', 'LINEでも。', '*ねぎらいや感謝の言葉が', '*毎回、自然に出てきます。', '', '女性の私でも、キュンキュン♡'], f'{O2}/2_こんな方です.png', size=46)
     photo_card(p2, 'プロのカメラマンさんにお任せ', f'{O2}/3_撮影風景.png')
