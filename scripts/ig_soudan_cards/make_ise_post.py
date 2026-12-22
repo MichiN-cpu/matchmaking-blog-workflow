@@ -11,9 +11,9 @@ op = lambda n: ImageOps.exif_transpose(Image.open(D+n)).convert('RGB')
 
 if __name__ == '__main__':
     os.makedirs(O, exist_ok=True)
-    borb = blur_faces(op('LINE_ALBUM_20261120 _1_261120_2.jpg'), [(700, 560, 805, 695)])  # 右の女性（未確認のためぼかし）
+    borb = op('LINE_ALBUM_20261120 _1_261120_2.jpg')  # 右はボルボレッタさん：顔出しOK
     river, sun = op('LINE_ALBUM_20261120_261120_168.jpg'), op('LINE_ALBUM_20261120_261120_253.jpg')
-    pray = blur_faces(op('LINE_ALBUM_20261120_261120_177.jpg'), [(370, 860, 445, 945), (430, 925, 495, 1000)])  # スーツの2人（未確認）
+    pray = op('LINE_ALBUM_20261120_261120_177.jpg')  # スーツの2人はダーリンの甥・姪：顔出しOK
     kagura, tree, torii = op('LINE_ALBUM_20261120_261120_180.jpg'), op('LINE_ALBUM_20261120_261120_236.jpg'), op('LINE_ALBUM_20261120_261120_29.jpg')
     # 1 表紙
     img = Image.new('RGB', (W, H), C['bg']); img.paste(cover_crop(kagura, W, 1000, cx=0.5), (0, 0))
@@ -23,11 +23,11 @@ if __name__ == '__main__':
     d.text((W/2, 1340), '— 内宮・2026年11月 —', font=f(MIN, 34), fill=C['sub'], anchor='mm')
     img.save(f'{O}/01_表紙.png')
     photo_card(borb, '創業114年の老舗で、お支度', f'{O}/02_ボルボレッタさん.png')
-    text_card('お着物と帯', ['豪華な相良刺繍の', 'お着物。', '', '丸帯には、', '*天孫降臨の絵が', '*本物の金で', '*織り込まれています。', '', '刺繍の重みに耐える', '仕立てなのだそうです。'], f'{O}/03_お着物と帯.png', size=48)
+    text_card('お着物と帯', ['黒の引き振袖に、', '豪華な相良刺繍。', '刺繍糸の重さに耐えられるよう', '着物地は本絞りです。', '', '丸帯には、', '*尾形光琳の絵が', '*本物の金で', '*織り込まれています。'], f'{O}/03_お着物と帯.png', size=48)
     photo_card(river, '五十鈴川のほとりで', f'{O}/04_五十鈴川.png')
     photo_card(sun, '木もれ日の中、ふたりで', f'{O}/05_木もれ日.png')
-    photo_card(pray, '細やかに、ご案内いただいて', f'{O}/06_ご案内.png', cx=0.2)
+    photo_card(pray, '甥っ子・姪っ子も一緒に', f'{O}/06_ご案内.png', cx=0.2)
     text_card('はじめて知ったこと', ['日本の成り立ち。', '一霊四魂のお話。', '', '式年遷宮には、', 'たくさんの方が関わっていて', '*一般の人も参加できる', '*機会があること。', '', '普段は聞けないお話に', '胸がいっぱいでした。'], f'{O}/07_はじめて知ったこと.png', size=46)
-    photo_card(tree, '大きな木を見上げて', f'{O}/08_大木.png')
+    photo_card(tree, '根元はひとつ、途中から二本に', f'{O}/08_大木.png')
     photo_card(torii, 'これから、ふたりで', f'{O}/09_鳥居.png')
     print(sorted(os.listdir(O)))
