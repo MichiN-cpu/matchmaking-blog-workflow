@@ -47,9 +47,10 @@ def photo_card(im, caption, path, band=230):
 
 if __name__ == '__main__':
     os.makedirs(O, exist_ok=True)
-    flat = Image.open(P_FLAT).convert('RGB'); close = Image.open(P_CLOSE).convert('RGB')
+    flat = Image.open(P_FLAT).convert('RGB').crop((60, 80, 2576, 1932));  # 右上・左端の畳のへりを除く
+    close = Image.open(P_CLOSE).convert('RGB')
     kit = blur_faces(Image.open(P_KITSUKE).convert('RGB'),
-                     [(225, 705, 315, 830), (350, 735, 415, 820), (740, 885, 825, 990)])
+                     [(350, 735, 415, 820), (740, 885, 825, 990)])  # 左端の黒い着物＝みっちゃん本人は顔出しOK
     # 1 表紙：写真＋タイトル帯
     img = Image.new('RGB', (W, H), C['bg']); img.paste(cover_crop(flat, W, 900, cx=0.55), (0, 0))
     d = ImageDraw.Draw(img); d.line([(0, 900), (W, 900)], fill=C['acc'], width=3)
@@ -62,5 +63,5 @@ if __name__ == '__main__':
     text_card('何歳からでも', ['私が着物を着られるように', 'なったのは、50歳を過ぎて', 'お茶を習い始めてから。', '', '*だから、何歳からでも', '*遅くありません。', '', 'おすすめは、', 'ココカラダイガクの', '「和ごころレッスン」です。'], f'{O}/4_何歳からでも.png', size=46)
     text_card('着物がなくても', ['練習用の着物なら、', '着物の古着屋さんや', '蚤の市で', '*500円から', '素敵な一枚に', '出会えます。'], f'{O}/5_着物がなくても.png', size=52)
     photo_card(close, '石手寺の蚤の市で出会いました', f'{O}/6_蚤の市の着物.png')
-    text_card('お正月は', ['ブルーに、うっすらピンクの', '可愛らしい花模様の着物。', '', '帯は七夕堂さんの店主さんが', '「似合う」と選んでくれた', 'やわらかい柄のもの。', '', '*ダーリンからの贈りものです。', '', 'お正月は、この帯をしめて', '二人でお参りに行きたいな。'], f'{O}/7_お正月は.png', size=42)
+    text_card('お正月は', ['ブルーに、うっすらピンクの', '可愛らしい花模様の着物。', '', '帯は七夕堂さんの店主さんが', '「似合う」と選んでくれた', 'やわらかい柄のもの。', '', '*ダーリンに買ってもらいました。', '', 'お正月は、この帯をしめて', '二人でお参りに行きたいな。'], f'{O}/7_お正月は.png', size=42)
     print(sorted(os.listdir(O)))
